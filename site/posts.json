@@ -1,0 +1,33 @@
+{
+  "start": "2026-12-28",
+  "posts": [
+    {"slug":"seat-saved","layout":"desk","sky":"dawn","t":3.8,"line":"The seat by the window is still free.","title":"Cozy study desk at dawn"},
+    {"slug":"feed-can-wait","layout":"window","sky":"dusk","t":7.7,"line":"There is a better view than your feed.","title":"Dusk through an airplane window, illustrated"},
+    {"slug":"one-more-page","layout":"note","sky":"night","t":9.6,"line":"One more page, then look up.","title":"Late night study postcard"},
+    {"slug":"clouds-dont-refresh","layout":"sky","sky":"day","t":26.9,"line":"Clouds never ask you to refresh.","title":"Mint green sky and hand-drawn clouds"},
+    {"slug":"first-monday","layout":"desk","sky":"day","t":17.0,"line":"You don't need a new year. You need forty-five minutes.","title":"A quiet desk for the new year"},
+    {"slug":"golden-hour","layout":"window","sky":"dusk","t":21.8,"line":"Golden hour counts as office hours.","title":"Golden hour study aesthetic"},
+    {"slug":"nobody-is-typing","layout":"sky","sky":"night","t":4.5,"line":"Nobody up here is typing…","title":"Night sky study wallpaper"},
+    {"slug":"coffee-went-cold","layout":"desk","sky":"dusk","t":1.9,"line":"The coffee went cold. That's how you know it went well.","title":"Study desk at sunset with cold coffee"},
+    {"slug":"wish-you-were-here","layout":"note","sky":"dawn","t":10.9,"line":"To whoever is reading this at their desk.","title":"Wish you were here: a postcard from a study desk"},
+    {"slug":"slow-weather","layout":"window","sky":"day","t":11.8,"line":"Slow weather. Good for thinking.","title":"Slow clouds, window seat illustration"},
+    {"slug":"it-will-keep","layout":"sky","sky":"dawn","t":29.1,"line":"It will still be there when you land.","title":"Pastel morning sky"},
+    {"slug":"lamp-on","layout":"desk","sky":"night","t":6.4,"line":"Lamp on. World off.","title":"Night study desk with a warm lamp"},
+    {"slug":"middle-seat","layout":"window","sky":"night","t":28.8,"line":"The internet is the middle seat.","title":"Night flight window illustration"},
+    {"slug":"twenty-five","layout":"note","sky":"dusk","t":12.2,"minutes":25,"line":"Twenty-five minutes is a real distance.","title":"25 minute focus session postcard"},
+    {"slug":"no-signal","layout":"sky","sky":"dusk","t":25.3,"line":"Imagine there's no signal up here.","title":"Orange and violet sunset sky"},
+    {"slug":"first-light","layout":"desk","sky":"dawn","t":20.2,"line":"Early, and nobody wants anything from you yet.","title":"Early morning study aesthetic"},
+    {"slug":"look-out","layout":"window","sky":"dawn","t":25.0,"line":"If you have to look away, look out.","title":"Soft pink sunrise through a window"},
+    {"slug":"rough-draft","layout":"note","sky":"day","t":13.4,"line":"The rough draft landed safely.","title":"Postcard for finishing a first draft"},
+    {"slug":"same-sky","layout":"sky","sky":"day","t":1.3,"line":"Same sky as the last time you finished something.","title":"Quiet mint green sky illustration"},
+    {"slug":"crumpled-paper","layout":"desk","sky":"dusk","t":10.9,"line":"Three crumpled pages is progress.","title":"Messy desk, sunset, study motivation"},
+    {"slug":"window-is-longer","layout":"window","sky":"day","t":16.0,"line":"Nothing trending. Just weather.","title":"Minimal cloud window art"},
+    {"slug":"night-shift","layout":"note","sky":"night","t":15.4,"minutes":60,"line":"For the ones who start when it gets quiet.","title":"Night owl study postcard"},
+    {"slug":"turn-the-page","layout":"desk","sky":"day","t":22.7,"line":"A whole afternoon with nothing to scroll.","title":"Afternoon reading and study desk"},
+    {"slug":"evening-descent","layout":"sky","sky":"dusk","t":3.5,"line":"Begin your descent into the hard part.","title":"Evening sky, study motivation"},
+    {"slug":"seat-upright","layout":"window","sky":"dusk","t":27.2,"line":"Please return your attention to its upright position.","title":"Airplane window at sunset, study humor"},
+    {"slug":"two-seats","layout":"note","sky":"dawn","t":16.6,"minutes":45,"line":"Send this to someone who has an exam.","title":"Good luck on your exam postcard"},
+    {"slug":"quiet-proof","layout":"sky","sky":"night","t":27.8,"line":"Nobody has a favorite day of scrolling.","title":"Deep blue night sky illustration"},
+    {"slug":"stay","layout":"desk","sky":"night","t":17.9,"line":"Stay for the whole view.","title":"Cozy night study desk illustration"}
+  ]
+}
