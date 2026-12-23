@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+@import './fonts.css';
 
 @tailwind base;
 @tailwind components;
@@ -131,11 +131,94 @@
   }
 
   .focus-badge-on {
-    @apply focus-badge bg-[hsl(var(--sage))] text-white;
+    @apply focus-badge bg-[hsl(var(--sage))] text-foreground;
   }
 
   .focus-badge-off {
     @apply focus-badge bg-muted text-muted-foreground;
+  }
+}
+
+@layer components {
+  /* Panel on the left, picture in the rest. Stacks on narrow windows. */
+  .dashboard {
+    @apply relative flex min-h-screen w-full flex-col items-center gap-8 p-6;
+    background-color: #fdfdf8;
+  }
+
+  .dashboard-panel {
+    @apply z-20 w-full max-w-xs;
+  }
+
+  .dashboard-audio {
+    @apply z-20 flex flex-col items-end gap-2;
+  }
+
+  /* One picture, one size: girl, window and logo never drift apart. */
+  .scene {
+    --scene-width: min(80vw, 24rem);
+    @apply relative;
+    width: var(--scene-width);
+    height: calc(var(--scene-width) * 1.2);
+  }
+
+  @media (min-width: 768px) {
+    .dashboard {
+      @apply grid items-start p-8;
+      grid-template-columns: 20rem 1fr;
+    }
+
+    .dashboard-scene {
+      @apply sticky top-0 flex items-center justify-center self-start;
+      height: calc(100vh - 4rem);
+    }
+
+    .scene {
+      --scene-width: min(100vw - 27rem, 66vh, 46rem);
+    }
+
+    .dashboard-newtab {
+      @apply absolute right-8 top-8 z-20;
+    }
+
+    .dashboard-audio {
+      @apply fixed bottom-8 right-8;
+    }
+  }
+
+  .lamp-glow {
+    @apply absolute transition-opacity duration-1000;
+    left: 60%;
+    top: 12%;
+    width: 42%;
+    height: 40%;
+    background: radial-gradient(closest-side, rgba(255, 205, 96, 0.55), rgba(255, 205, 96, 0));
+    mix-blend-mode: multiply;
+  }
+
+  .dialog-backdrop {
+    @apply fixed inset-0 z-50 bg-foreground/20 backdrop-blur-sm data-[state=open]:animate-in data-[state=open]:fade-in-0;
+  }
+
+  .dialog-panel {
+    @apply glass-panel fixed left-1/2 top-1/2 z-50 max-h-[95vh] w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto p-8 focus:outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95;
+    --glass-bg: 0 0% 100% / 0.92;
+  }
+
+  .postcard {
+    @apply rounded-lg;
+    transform: rotate(-1deg);
+    box-shadow: 0 12px 32px rgba(59, 50, 44, 0.22);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 

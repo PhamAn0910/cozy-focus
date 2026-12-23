@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import * as Dialog from '@radix-ui/react-dialog';
 import { LockOpen, Coffee, AlertTriangle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -10,102 +10,87 @@ interface StopChallengeModalProps {
   remainingMinutes: number;
 }
 
-const SHAME_PHRASE = "I am choosing distraction over my goals";
+const SHAME_PHRASE = 'I am choosing distraction over my goals';
 
-export function StopChallengeModal({ isOpen, onClose, onConfirmStop, remainingMinutes }: StopChallengeModalProps) {
+const normalize = (text: string) => text.trim().replace(/\s+/g, ' ').toLowerCase();
+
+function Challenge({ onClose, onConfirmStop, remainingMinutes }: Omit<StopChallengeModalProps, 'isOpen'>) {
   const [inputValue, setInputValue] = useState('');
-  const isMatch = inputValue.toLowerCase() === SHAME_PHRASE.toLowerCase();
+  const [pasted, setPasted] = useState(false);
+  const isMatch = normalize(inputValue) === normalize(SHAME_PHRASE);
 
-  const handleConfirm = () => {
-    if (isMatch) {
-      onConfirmStop();
-      setInputValue('');
-    }
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (isMatch) onConfirmStop();
   };
 
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <>
-          {/* Backdrop */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={onClose}
-            className="fixed inset-0 bg-foreground/20 backdrop-blur-sm z-50"
-          />
+    <form onSubmit={handleSubmit} className="space-y-6">
+      <div className="w-16 h-16 mx-auto rounded-full bg-primary/10 flex items-center justify-center">
+        <LockOpen aria-hidden className="w-8 h-8 text-primary" />
+      </div>
 
-          {/* Modal */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.9, y: 20 }}
-            className="fixed inset-0 flex items-center justify-center z-50 p-4"
-          >
-            <div className="glass-panel w-full max-w-md p-8 space-y-6">
-              {/* Icon */}
-              <div className="w-16 h-16 mx-auto rounded-full bg-primary/10 flex items-center justify-center">
-                <LockOpen className="w-8 h-8 text-primary" />
-              </div>
+      <div className="text-center space-y-2">
+        <Dialog.Title className="text-3xl font-display text-foreground">Are you sure?</Dialog.Title>
+        <Dialog.Description className="text-muted-foreground">
+          You are about to break your focus session. Getting back into it can take around{' '}
+          <span className="text-primary font-semibold">23 minutes</span>.
+        </Dialog.Description>
+      </div>
 
-              {/* Title */}
-              <div className="text-center space-y-2">
-                <h2 className="text-3xl font-display text-foreground">Are you sure?</h2>
-                <p className="text-muted-foreground">
-                  You are about to break your focus session. Breaking flow takes{' '}
-                  <span className="text-primary font-semibold">23 minutes</span> to recover.
-                </p>
-              </div>
+      <div className="glass-panel bg-muted/20 p-5 space-y-4">
+        <label htmlFor="shame-phrase" className="block text-xs uppercase tracking-widest text-center text-muted-foreground font-semibold">
+          To stop, type this phrase:
+        </label>
+        <p className="text-center font-display text-lg italic text-foreground select-none">"{SHAME_PHRASE}"</p>
+        <input
+          id="shame-phrase"
+          type="text"
+          autoComplete="off"
+          value={inputValue}
+          onChange={(e) => setInputValue(e.target.value)}
+          onPaste={(e) => {
+            e.preventDefault();
+            setPasted(true);
+          }}
+          placeholder="Type the phrase here..."
+          aria-describedby="shame-hint"
+          className="w-full px-4 py-3 rounded-xl bg-card border border-border text-center text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
+        />
+        <p id="shame-hint" role="status" className="text-center text-xs text-muted-foreground empty:hidden">
+          {pasted ? 'No pasting. Every word counts.' : ''}
+        </p>
+      </div>
 
-              {/* Challenge */}
-              <div className="glass-panel bg-muted/20 p-5 space-y-4">
-                <p className="text-xs uppercase tracking-widest text-center text-muted-foreground font-semibold">
-                  To stop, type this phrase exactly:
-                </p>
-                <p className="text-center font-display text-lg italic text-foreground">
-                  "{SHAME_PHRASE}"
-                </p>
-                <input
-                  type="text"
-                  value={inputValue}
-                  onChange={(e) => setInputValue(e.target.value)}
-                  placeholder="Type the phrase here..."
-                  className="w-full px-4 py-3 rounded-xl bg-card border border-border text-center text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
-                />
-              </div>
+      <div className="space-y-3">
+        <Button type="submit" disabled={!isMatch} variant="secondary" className="w-full py-6 text-base disabled:opacity-40">
+          <AlertTriangle aria-hidden className="w-4 h-4 mr-2" />
+          Confirm Stop
+        </Button>
+        <Button type="button" onClick={onClose} className="w-full py-6 text-base bg-primary hover:bg-primary/90 text-primary-foreground">
+          <Coffee aria-hidden className="w-4 h-4 mr-2" />
+          Stay Focused
+        </Button>
+      </div>
 
-              {/* Buttons */}
-              <div className="space-y-3">
-                <Button
-                  onClick={handleConfirm}
-                  disabled={!isMatch}
-                  variant="secondary"
-                  className="w-full py-6 text-base disabled:opacity-40"
-                >
-                  <AlertTriangle className="w-4 h-4 mr-2" />
-                  Confirm Stop
-                </Button>
-
-                <Button
-                  onClick={onClose}
-                  className="w-full py-6 text-base bg-primary hover:bg-primary/90 text-primary-foreground"
-                >
-                  <Coffee className="w-4 h-4 mr-2" />
-                  Stay Focused
-                </Button>
-              </div>
-
-              {/* Session info */}
-              {remainingMinutes > 0 && (
-                <p className="text-center text-sm text-muted-foreground">
-                  Session ends in {remainingMinutes} minute{remainingMinutes !== 1 ? 's' : ''}.
-                </p>
-              )}
-            </div>
-          </motion.div>
-        </>
+      {remainingMinutes > 0 && (
+        <p className="text-center text-sm text-muted-foreground">
+          Session ends in {remainingMinutes} minute{remainingMinutes !== 1 ? 's' : ''}.
+        </p>
       )}
-    </AnimatePresence>
+    </form>
+  );
+}
+
+export function StopChallengeModal({ isOpen, ...challenge }: StopChallengeModalProps) {
+  return (
+    <Dialog.Root open={isOpen} onOpenChange={(open) => !open && challenge.onClose()}>
+      <Dialog.Portal>
+        <Dialog.Overlay className="dialog-backdrop" />
+        <Dialog.Content className="dialog-panel max-w-md">
+          <Challenge {...challenge} />
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
   );
 }

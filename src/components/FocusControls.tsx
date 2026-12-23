@@ -1,9 +1,10 @@
 import { motion } from 'framer-motion';
-import { Lock, Unlock, Clock } from 'lucide-react';
+import { Lock, Unlock, Clock, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Slider } from '@/components/ui/slider';
 import { FocusTimer } from './FocusTimer';
 import { Blocklist } from './Blocklist';
+import { formatClock, formatDuration } from '@/lib/time';
 
 interface FocusControlsProps {
   isLocked: boolean;
@@ -12,33 +13,16 @@ interface FocusControlsProps {
   blockedDomains: string[];
   enabledDomains: string[];
   sessionDurationMinutes: number;
-  onAddDomain: (domain: string) => void;
+  totalFocusSeconds: number;
+  error: string | null;
+  onAddDomain: (domain: string) => Promise<string | null>;
   onRemoveDomain: (domain: string) => void;
   onToggleDomain: (domain: string) => void;
   onLockIn: () => void;
   onStopSession: () => void;
   onSetDuration: (minutes: number) => void;
+  onOpenPostcard?: () => void;
 }
-
-const formatDuration = (minutes: number) => {
-  if (minutes >= 60) {
-    const hours = Math.floor(minutes / 60);
-    const mins = minutes % 60;
-    return mins > 0 ? `${hours}h ${mins}m` : `${hours}h`;
-  }
-  return `${minutes}m`;
-};
-
-const formatRemainingTime = (seconds: number) => {
-  const hours = Math.floor(seconds / 3600);
-  const minutes = Math.floor((seconds % 3600) / 60);
-  const secs = seconds % 60;
-  
-  if (hours > 0) {
-    return `${hours}:${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
-  }
-  return `${minutes}:${secs.toString().padStart(2, '0')}`;
-};
 
 export function FocusControls({
   isLocked,
@@ -47,12 +31,15 @@ export function FocusControls({
   blockedDomains,
   enabledDomains,
   sessionDurationMinutes,
+  totalFocusSeconds,
+  error,
   onAddDomain,
   onRemoveDomain,
   onToggleDomain,
   onLockIn,
   onStopSession,
   onSetDuration,
+  onOpenPostcard,
 }: FocusControlsProps) {
   return (
     <motion.div
@@ -82,7 +69,7 @@ export function FocusControls({
             animate={{ opacity: 1 }}
             className="text-sm text-muted-foreground mt-2"
           >
-            {formatRemainingTime(remainingSeconds)} remaining
+            {formatClock(remainingSeconds)} remaining
           </motion.p>
         )}
       </div>
@@ -104,6 +91,7 @@ export function FocusControls({
             </span>
           </div>
           <Slider
+            aria-label="Session duration in minutes"
             value={[sessionDurationMinutes]}
             onValueChange={(v) => onSetDuration(v[0])}
             min={5}
@@ -152,6 +140,23 @@ export function FocusControls({
           </Button>
         )}
       </motion.div>
+
+      {error && <p role="alert" className="text-center text-sm text-destructive">{error}</p>}
+
+      {!isLocked && (totalFocusSeconds >= 60 || onOpenPostcard) && (
+        <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
+          <span>{formatDuration(Math.floor(totalFocusSeconds / 60))} at the window so far</span>
+          {onOpenPostcard && (
+            <button
+              type="button"
+              onClick={onOpenPostcard}
+              className="inline-flex items-center gap-1 rounded font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <Mail aria-hidden className="h-3.5 w-3.5" /> Last postcard
+            </button>
+          )}
+        </div>
+      )}
     </motion.div>
   );
 }

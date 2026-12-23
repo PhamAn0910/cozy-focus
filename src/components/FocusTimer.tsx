@@ -16,7 +16,9 @@ export function FocusTimer({ seconds }: FocusTimerProps) {
       initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.5 }}
-      className="timer-display text-7xl md:text-8xl font-light text-foreground tracking-tight"
+      className={`timer-display tabular-nums whitespace-nowrap font-light text-foreground tracking-tight ${
+        hours > 0 ? 'text-6xl md:text-7xl' : 'text-7xl md:text-8xl'
+      }`}
     >
       {hours > 0 && (
         <>

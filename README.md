@@ -2,15 +2,16 @@
 
 Your digital window seat for deep work. A cozy Chrome Extension that helps you stay focused by blocking distracting websites and offering 40Hz gamma focus audio.
 
-![Window Seat Dashboard](src/assets/study-girl.png)
+![Window Seat dashboard during a session](marketing/store/screenshot-2.png)
 
 ## Features
 
-- 🪟 **Cozy Study Dashboard** - Warm, calming design with animated window view
+- 🪟 **Cozy Study Dashboard** - An airplane window whose sky follows your clock: dawn, day, dusk and night (click the window to change the view)
 - ⏱️ **Focus Timer** - Tracks your focus session in real-time with countdown
-- 🚫 **Website Blocker** - Block distracting sites during focus sessions
+- 🚫 **Website Blocker** - Block distracting sites and their subdomains during focus sessions, including tabs that are already open
 - 🔐 **Shame Phrase Unlock** - Type a phrase to quit early (prevents impulsive exits)
-- 🎵 **40Hz Focus Audio** - Gamma frequency audio to enhance concentration
+- 🎵 **40Hz Focus Audio** - A low tone and soft cabin hum, pulsing 40 times a second
+- 💌 **Postcards** - Finish a session and get a postcard from your seat to save or copy
 - 🔄 **Optional New Tab Replacement** - Replace your new tab with the dashboard
 
 ## Tech Stack
@@ -43,12 +44,15 @@ Your digital window seat for deep work. A cozy Chrome Extension that helps you s
 ```
 ├── public/
 │   ├── manifest.json      # Chrome extension manifest
-│   ├── background.js      # Service worker for blocking
-│   ├── blocked.html       # Page shown when accessing blocked sites
-│   └── icons/             # Extension icons (add your own)
+│   ├── background.js      # Service worker: sessions, blocking, toolbar badge
+│   └── icons/             # Extension icons (16, 48 and 128 px)
+├── index.html             # Dashboard
+├── blocked.html           # Page shown when accessing blocked sites
 ├── src/
+│   ├── blocked.tsx        # Blocked page
 │   ├── components/        # React components
 │   ├── hooks/             # Custom hooks
+│   ├── lib/               # Session state, sky, postcard and audio
 │   ├── pages/             # Page components
 │   └── assets/            # Images and static files
 ├── privacy-policy.md      # Required for Chrome Web Store
@@ -64,24 +68,17 @@ Your digital window seat for deep work. A cozy Chrome Extension that helps you s
 
 2. Create a ZIP file of the `dist` folder:
    ```bash
-   cd dist && zip -r ../cozy-focus.zip .
+   cd dist && zip -r ../window-seat-1.1.0.zip . -x '.DS_Store'
    ```
 
-3. Upload `cozy-focus.zip` to the [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole/)
-
-## Required Icons
-
-Add these icon sizes to `public/icons/`:
-- `icon16.png` (16x16)
-- `icon48.png` (48x48)
-- `icon128.png` (128x128)
+3. Upload `window-seat-1.1.0.zip` to the [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole/)
 
 ## Permissions Explained
 
 - `storage` - Save blocklist, session state, and preferences locally
-- `declarativeNetRequest` - Block websites using Chrome's efficient blocking API
-- `alarms` - Manage focus session timers
-- `tabs` - Optional new tab replacement feature
+- `declarativeNetRequestWithHostAccess` - Block websites using Chrome's efficient blocking API
+- `alarms` - End sessions on time and update the minutes on the toolbar icon
+- `tabs` - Block tabs that are already open, and the optional new tab replacement
 - `<all_urls>` - Required to intercept and redirect blocked sites
 
 ## Privacy

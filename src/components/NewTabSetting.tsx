@@ -1,59 +1,18 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Switch } from '@/components/ui/switch';
-
-// Declare chrome types for extension context
-declare const chrome: {
-  storage?: {
-    sync: {
-      get: (keys: string[], callback: (result: Record<string, any>) => void) => void;
-      set: (items: Record<string, any>, callback?: () => void) => void;
-    };
-  };
-  runtime?: {
-    sendMessage: (message: Record<string, any>) => void;
-  };
-};
+import { onStateChange, readState, writeState } from '@/lib/session';
 
 export function NewTabSetting() {
-  const [replaceNewTab, setReplaceNewTab] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
+  const [replaceNewTab, setReplaceNewTab] = useState<boolean | null>(null);
 
-  // Load setting from chrome.storage on mount
   useEffect(() => {
-    if (typeof chrome !== 'undefined' && chrome.storage) {
-      chrome.storage.sync.get(['replaceNewTab'], (result) => {
-        setReplaceNewTab(result.replaceNewTab ?? false);
-        setIsLoading(false);
-      });
-    } else {
-      // Fallback for development (not in extension context)
-      const saved = localStorage.getItem('replaceNewTab');
-      setReplaceNewTab(saved === 'true');
-      setIsLoading(false);
-    }
+    const refresh = () => readState().then((state) => setReplaceNewTab(state.replaceNewTab));
+    void refresh();
+    return onStateChange(refresh);
   }, []);
 
-  // Save setting when changed
-  const handleToggle = (checked: boolean) => {
-    setReplaceNewTab(checked);
-
-    if (typeof chrome !== 'undefined' && chrome.storage) {
-      chrome.storage.sync.set({ replaceNewTab: checked }, () => {
-        // Notify background script to update behavior
-        if (chrome.runtime) {
-          chrome.runtime.sendMessage({ type: 'UPDATE_NEW_TAB_SETTING', replaceNewTab: checked });
-        }
-      });
-    } else {
-      // Fallback for development
-      localStorage.setItem('replaceNewTab', String(checked));
-    }
-  };
-
-  if (isLoading) {
-    return null;
-  }
+  if (replaceNewTab === null) return null;
 
   return (
     <motion.div
@@ -62,12 +21,13 @@ export function NewTabSetting() {
       transition={{ delay: 0.4, duration: 0.5 }}
       className="flex items-center gap-3"
     >
-      <span className="text-sm font-medium text-muted-foreground">
-        {replaceNewTab ? 'New Tab Replaced' : 'Replace New Tab'}
-      </span>
+      <label htmlFor="replace-new-tab" className="cursor-pointer text-sm font-medium text-muted-foreground">
+        Open in every new tab
+      </label>
       <Switch
+        id="replace-new-tab"
         checked={replaceNewTab}
-        onCheckedChange={handleToggle}
+        onCheckedChange={(checked) => void writeState({ replaceNewTab: checked })}
       />
     </motion.div>
   );
