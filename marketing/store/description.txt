@@ -1,0 +1,33 @@
+There is a better view than your feed.
+
+Window Seat blocks the websites that pull you away, for as long as you choose, and gives you a quiet window to work beside.
+
+HOW A SESSION GOES
+1. Choose a length, from 5 minutes to 3 hours.
+2. Tick the sites you want out of reach. Facebook, Reddit and YouTube are already listed. Add any others.
+3. Press Lock In. Tabs that already show those sites are blocked too.
+4. Stay until the end, and a postcard arrives. It carries the sky you worked under, the time you finished and how long you stayed. Save it, copy it or send it to someone.
+
+THE WINDOW
+The sky outside follows your own clock: dawn, day, dusk and night. Click the window if you would like a different view.
+
+IF YOU DRIFT OFF
+Open a blocked site and you will see the window instead, with the time left until the site opens again.
+
+IF YOU NEED TO LEAVE
+You can always stop early. You just have to type: "I am choosing distraction over my goals". Pasting does not work.
+
+ALSO INCLUDED
+- Minutes left, shown on the toolbar icon
+- A low cabin hum that pulses 40 times a second, if you like sound while you work
+- The option to open Window Seat in every new tab
+
+PRIVATE BY DESIGN
+Everything stays on your computer. There is no account, no analytics and no tracking. Postcards are drawn on your device.
+
+GOOD TO KNOW
+- Chrome keeps extensions out of incognito windows unless you allow them. To block sites there too, open the extension's details in Chrome and turn on "Allow in Incognito".
+- The sound stops if you close the Window Seat tab.
+
+Window Seat is free, and its source code is public:
+https://github.com/PhamAn0910/cozy-focus

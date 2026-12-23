@@ -23,3 +23,7 @@ site-dist
 *.njsproj
 *.sln
 *.sw?
+
+# Private notes: this repository is public
+marketing/CHIEN-LUOC.md
+marketing/weekly.md
