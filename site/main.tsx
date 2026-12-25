@@ -206,8 +206,8 @@ function App() {
       <footer>
         <div className="wrap">
           <span>Window Seat is free and open source.</span>
-          <a href="https://github.com/PhamAn0910/cozy-focus">Source code</a>
-          <a href="https://github.com/PhamAn0910/cozy-focus/blob/main/privacy-policy.md">Privacy policy</a>
+          <a href="https://github.com/PhamAn0910/window-seat">Source code</a>
+          <a href="https://github.com/PhamAn0910/window-seat/blob/main/privacy-policy.md">Privacy policy</a>
           <a href="./feed.xml">Daily view (RSS)</a>
         </div>
       </footer>

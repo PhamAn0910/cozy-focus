@@ -2,7 +2,7 @@
 // Runs after the site build: node site/feed.mjs [YYYY-MM-DD]
 import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 
-const SITE = 'https://phaman0910.github.io/cozy-focus/';
+const SITE = 'https://phaman0910.github.io/window-seat/';
 const { start, posts } = JSON.parse(readFileSync(new URL('./posts.json', import.meta.url), 'utf8'));
 const today = process.argv[2] ?? new Date().toISOString().slice(0, 10);
 const escape = (text) => text.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);

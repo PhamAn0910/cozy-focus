@@ -40,7 +40,7 @@ GOOD TO KNOW
 - The sound stops if you close the Window Seat tab.
 
 Window Seat is free, and its source code is public:
-https://github.com/PhamAn0910/cozy-focus
+https://github.com/PhamAn0910/window-seat
 
 ## Pictures, in this order
 
@@ -55,7 +55,7 @@ Promo video: upload `../video/window-seat-16x9.mp4` to YouTube and paste its lin
 
 ## Website
 
-https://phaman0910.github.io/cozy-focus/ (once it is live)
+https://phaman0910.github.io/window-seat/
 
 ## Single purpose
 
